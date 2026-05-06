@@ -1,0 +1,5 @@
+Khi người dùng truy cập lần đầu, cookie guest_name chưa tồn tại trên trình duyệt.
+
+Annotation @CookieValue("guest_name") mặc định yêu cầu cookie phải có mặt. Nếu không, Spring Boot sẽ ném ra MissingRequestCookieException ngay ở bước binding tham số, trước khi hàm được thực thi.
+
+Do đó, đoạn if (guestName == null) không bao giờ chạy trong trường hợp cookie không tồn tại, vì request đã bị chặn từ trước với lỗi 400.
